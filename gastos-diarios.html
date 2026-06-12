@@ -492,13 +492,23 @@ async function guardar(){
 }
 
 // ── BUSCADOR ──
-function buscar(){
-  const q=document.getElementById('q-input').value.trim().toLowerCase();
+async function buscar(){
+  const q=document.getElementById('q-input').value.trim();
   if(!q){document.getElementById('res-area').innerHTML='<div class="empty">Escribí algo para buscar</div>';return;}
-  const res=allSaved.filter(r=>{
-    return [r.cat,r.s1,r.s2,r.detalle,r.tipo,r.unidad,String(r.monto),r.fecha,r.mes].some(v=>(v||'').toLowerCase().includes(q));
-  });
-  renderResults(res,q);
+  const url=document.getElementById('gs-url').value;
+  const sheetName=document.getElementById('gs-sheet').value||String(getYear());
+  if(!url||!url.includes('script.google.com')){
+    document.getElementById('res-area').innerHTML='<div class="empty">Configurá el Google Sheets primero</div>';
+    return;
+  }
+  document.getElementById('res-area').innerHTML='<div class="empty">Buscando...</div>';
+  try{
+    const resp=await fetch(`${url}?q=${encodeURIComponent(q.toLowerCase())}&sheet=${encodeURIComponent(sheetName)}`);
+    const data=await resp.json();
+    renderResults(data,q);
+  }catch(e){
+    document.getElementById('res-area').innerHTML='<div class="empty">Error al conectar con el Sheet. Verificá el Apps Script URL.</div>';
+  }
 }
 function renderResults(res,q){
   const area=document.getElementById('res-area');
