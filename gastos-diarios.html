@@ -55,7 +55,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .sp{flex:1}
 .xbtn{background:none;border:none;cursor:pointer;color:var(--hi);font-size:19px;line-height:1;padding:2px 5px;border-radius:4px}
 .xbtn:hover{color:var(--re);background:var(--rel)}
-.rf{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 105px;gap:7px;padding:10px 12px 13px}
 .fd label{font-size:11px;color:var(--mu);display:block;margin-bottom:3px;font-weight:500;text-transform:uppercase;letter-spacing:.3px}
 .fd{position:relative}
 
@@ -63,7 +62,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .aci{width:100%;font-size:13px;padding:6px 28px 6px 9px;border:1px solid var(--bd);border-radius:var(--r);background:#fff;color:var(--tx);outline:none}
 .aci:focus{border-color:var(--or);box-shadow:0 0 0 3px rgba(232,113,26,.1)}
 .ac-arr{position:absolute;right:8px;top:50%;transform:translateY(-50%);color:var(--hi);font-size:12px;pointer-events:none}
-.acd{position:absolute;top:calc(100% + 3px);left:0;right:0;background:#fff;border:1px solid var(--orb);border-radius:var(--r);box-shadow:0 4px 14px rgba(0,0,0,.1);z-index:500;max-height:200px;overflow-y:auto;display:none}
+.acd{position:absolute;top:calc(100% + 3px);left:0;right:0;background:#fff;border:1px solid var(--orb);border-radius:var(--r);box-shadow:0 4px 14px rgba(0,0,0,.1);z-index:9000;max-height:200px;overflow-y:auto;display:none}
+.rf{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 105px;gap:7px;padding:10px 12px 13px}
+.fd{position:relative;z-index:1}
+.fd:focus-within{z-index:9001}
 .acd.op{display:block}
 .aci-item{padding:7px 10px;font-size:13px;cursor:pointer;color:var(--tx);display:flex;align-items:center;justify-content:space-between}
 .aci-item:hover,.aci-item.hov{background:var(--orl);color:var(--or2)}
